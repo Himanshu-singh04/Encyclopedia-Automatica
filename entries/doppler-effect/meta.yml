@@ -1,0 +1,43 @@
+title: Doppler Effect
+summary: The change in the frequency of a wave heard or seen when its source and observer move relative to each other, which makes a passing train's horn drop in pitch and lets radar and astronomers measure speed.
+hook: "the **Doppler effect** was first tested in 1845 with horn players riding an open railway car between Utrecht and Maarssen"
+kind: concept
+infobox:
+  field: Physics — waves, acoustics and optics
+  introduced_by: Christian Doppler
+  year: 1842
+  key_results: "f_o = f_s · v / (v ∓ v_s) for a moving source of sound"
+  used_in: Police radar, Doppler ultrasound, astronomy
+tags: [physics, waves, sound, light, astronomy]
+related:
+  - redshift
+  - sonic-boom
+  - radar
+  - special-relativity
+  - double-slit-experiment
+  - rayleigh-scattering
+  - snells-law
+sources:
+  - title: "Moebs, Ling & Sanny (2016), University Physics Volume 1, OpenStax, section 17.7: The Doppler Effect"
+    url: https://openstax.org/books/university-physics-volume-1/pages/17-7-the-doppler-effect
+  - title: "Moebs, Ling & Sanny (2016), University Physics Volume 1, OpenStax, section 17.8: Shock Waves"
+    url: https://openstax.org/books/university-physics-volume-1/pages/17-8-shock-waves
+  - title: "Moebs, Ling & Sanny (2016), University Physics Volume 3, OpenStax, section 5.7: Doppler Effect for Light"
+    url: https://openstax.org/books/university-physics-volume-3/pages/5-7-doppler-effect-for-light
+  - title: "David D. Nolte (2020), The fall and rise of the Doppler effect, Physics Today 73(3), 30–35"
+    url: https://doi.org/10.1063/PT.3.4429
+  - title: "Linda Hall Library, Scientist of the Day: Christian Doppler"
+    url: https://www.lindahall.org/about/news/scientist-of-the-day/christian-doppler/
+  - title: "Fraknoi, Morrison & Wolff (2016), Astronomy, OpenStax, section 5.6: The Doppler Effect"
+    url: https://openstax.org/books/astronomy/pages/5-6-the-doppler-effect
+  - title: "NASA Glenn Research Center, Mathematical Thinking in Physics: How do police radars work?"
+    url: https://www.grc.nasa.gov/WWW/K-12/Numbers/Math/Mathematical_Thinking/how_do_police_radars.htm
+  - title: "HyperPhysics (Georgia State University): Police RADAR"
+    url: https://hyperphysics.gsu.edu/hbase/Sound/radar.html
+  - title: "Fraknoi, Morrison & Wolff (2022), Astronomy 2e, OpenStax, section 29.2: A Model of the Universe"
+    url: https://openstax.org/books/astronomy-2e/pages/29-2-a-model-of-the-universe
+  - title: "Emory F. Bunn & David W. Hogg (2009), The kinematic origin of the cosmological redshift, arXiv:0808.1081"
+    url: https://arxiv.org/abs/0808.1081
+demo:
+  title: Hear a train go past a level crossing
+  description: Watch the horn's wave crests bunch up ahead of the train and spread out behind it, and see the pitch heard at the crossing drop as it passes. Change the train's speed and how far the listener stands from the track.
