@@ -1,0 +1,27 @@
+title: Genetic Algorithm
+summary: A search method that breeds a population of candidate solutions, letting the fitter ones reproduce through crossover and random mutation until good answers emerge.
+hook: "the textbook **genetic algorithm** is proved never to settle on the best solution for sure, while versions that always keep their best one do"
+kind: algorithm
+infobox:
+  task: "Searching for good solutions to optimisation problems"
+  introduced_by: "John Holland"
+  year: 1975
+  key_parameters: "Population size, selection method, crossover probability, mutation rate"
+  guarantee: "None for the canonical version; versions that always keep the best solution converge to the optimum in the limit"
+  variants: "Steady-state (Genitor), CHC, real-valued and tree encodings"
+tags: [optimization, evolutionary-computation, search, machine-learning]
+related: [evolutionary-algorithm, gradient-descent, hyperparameter, stochastic-gradient-descent, loss-function]
+sources:
+  - title: "Whitley (1994), A genetic algorithm tutorial, Statistics and Computing 4, 65–85"
+    url: https://doi.org/10.1007/BF00175354
+  - title: "Holland (1975; MIT Press edition 1992), Adaptation in Natural and Artificial Systems"
+    url: https://mitpressbookstore.mit.edu/book/9780262581110
+  - title: "Rudolph (1994), Convergence analysis of canonical genetic algorithms, IEEE Transactions on Neural Networks 5(1)"
+    url: https://ls11-www.cs.tu-dortmund.de/people/rudolph/publications/papers/TNN5.1.pdf
+  - title: "Wolpert and Macready (1997), No free lunch theorems for optimization, IEEE Transactions on Evolutionary Computation 1(1)"
+    url: https://ieeexplore.ieee.org/document/585893
+  - title: "Hornby, Lohn and Linden (2011), Computer-automated evolution of an X-band antenna for NASA's Space Technology 5 mission, Evolutionary Computation 19(1)"
+    url: https://doi.org/10.1162/EVCO_a_00005
+demo:
+  title: Breed solutions on a bumpy landscape
+  description: "Each dot is a 16-bit string on a landscape with a broad hill and a narrow, taller peak; all start on the left half. Set the mutation rate to 0 to watch the population collapse onto the hill, or the tournament size to 1 to switch selection off."
