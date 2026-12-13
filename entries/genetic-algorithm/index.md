@@ -41,7 +41,7 @@ The new average fitness is 1946 / 4 = 486.5, and the best fitness has climbed fr
 ## Choosing its parameters
 
 - **Population size.** A small population is cheap but holds little variety and can lock onto a mediocre answer; a large one explores more but costs more fitness evaluations per generation.
-- **Selection pressure.** Strong pressure, such as large tournaments, spreads the best strings fast. If it drives every string to the same value at some bit position before a good solution is found, the search has **prematurely converged**. No pressure at all makes the method a random search.
+- **Selection pressure.** Strong pressure, such as large tournaments, spreads the best strings fast. If it drives every string to the same value at some bit position before a satisfactory solution is found, so that only mutation can explore there, the search has **prematurely converged**. No pressure at all makes the method a random search.
 - **Mutation rate.** Typically below 1% per bit (Whitley 1994). With no mutation, a bit value that disappears from the population can never come back; with a high rate, children are close to random and good parents pass on little.
 - **Crossover probability.** How often parents are recombined rather than copied unchanged.
 
@@ -49,7 +49,7 @@ Good values depend on the problem, so they are tuned by trial, like any other [h
 
 ## Guarantees and cost
 
-There is no general guarantee that a genetic algorithm finds the best solution. Rudolph (1994) proved that the canonical version, with crossover, mutation and fitness-proportionate selection, does not converge to the global optimum whatever its starting population: the chance that the best solution is in the population never settles at 1. Variants that always keep a copy of the best solution found so far do converge to the optimum, but only in the limit of unlimited generations, with no promise about how long that takes.
+There is no general guarantee that a genetic algorithm finds the best solution. Rudolph (1994) proved that the canonical version, with crossover, fitness-proportionate selection and a mutation rate above 0 and below 1, does not converge to the global optimum whatever its starting population: the chance that the best solution is in the population never settles at 1. Variants that always keep a copy of the best solution found so far do converge to the optimum, because mutation can eventually reach any string, but only in the limit of unlimited generations, with no promise about how long that takes.
 
 Each generation costs one fitness evaluation per member of the population, plus a little work per bit, so a run costs about (population size) × (generations) evaluations. The evaluations usually dominate, since each may be a full simulation.
 
