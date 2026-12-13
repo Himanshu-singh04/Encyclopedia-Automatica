@@ -1,6 +1,6 @@
 A classical bit is a switch: it is either 0 or 1. A **qubit** (quantum bit) is a quantum system with two distinguishable states, written `|0⟩` and `|1⟩`, that can also exist in a combination of both. Any two-level quantum system will do: the spin of an electron, the polarisation of a photon, two energy levels of a trapped ion, or the current in a tiny superconducting circuit.
 
-The word was coined by Benjamin Schumacher, who used it in a 1995 paper on quantum information.
+The word "qubit" was introduced by Benjamin Schumacher in a 1995 paper on quantum information; he credited the coinage to a conversation with William Wootters.
 
 ## Superposition
 
@@ -12,17 +12,35 @@ $$
 
 where $\alpha$ and $\beta$ are complex numbers called **amplitudes**, with $|\alpha|^2 + |\beta|^2 = 1$. This is a [superposition](entry:quantum-superposition): not "0 or 1, we just don't know which", but a genuinely different state that behaves differently from either. Amplitudes can be negative or complex, so they can cancel each other out, which is the same interference that produces the stripes in the [double-slit experiment](entry:double-slit-experiment).
 
+## Worked example
+
+Take the state $\lvert\psi\rangle = \frac{\lvert 0\rangle + \lvert 1\rangle}{\sqrt{2}}$.
+
+Measuring it in the standard basis gives 0 or 1, each with probability `1/2`.
+
+The state $\lvert\phi\rangle = \frac{\lvert 0\rangle - \lvert 1\rangle}{\sqrt{2}}$ gives the same measurement statistics, but it is a different state: the two differ by a relative phase of π. Applying a Hadamard gate to each turns the first into $|0\rangle$ and the second into $|1\rangle`, so a Hadamard gate tells the two states apart.
+
 ## Measurement
 
 Measuring a qubit in the standard basis always gives a plain 0 or 1: 0 with probability `|α|²`, 1 with probability `|β|²`. After the measurement, the qubit *is* in the state it reported, and the original amplitudes are gone. You can't read `α` and `β` out of a single qubit; you can only estimate them by preparing many identical copies and measuring each one.
 
 ## The Bloch sphere
 
+A **pure state** is a state that a single ket vector describes; a mixed state is a probability distribution over pure states. An **overall phase** is a factor $e^{i\chi}$ that multiplies the whole state vector; it has no observable effect.
+
 Ignoring an overall phase that has no observable effect, every pure state of a single qubit corresponds to a point on the surface of a sphere, the **Bloch sphere**. `|0⟩` is the north pole, `|1⟩` the south pole, and equal superpositions sit on the equator, distinguished by their phase. Operations on one qubit (quantum gates) are rotations of this sphere.
+
+Every pure state can be written as
+
+$$
+\lvert\psi\rangle = \cos(\theta/2)\lvert 0\rangle + e^{i\varphi}\sin(\theta/2)\lvert 1\rangle
+$$
+
+where ψ is the state vector, θ (0 to π) is the latitude-like angle (0 at the north pole, π at the south pole, π/2 on the equator) and φ (0 to 2π) is the longitude-like angle (it fixes the phase of the |1⟩ component).
 
 ## Entanglement
 
-Two qubits have four basis states, `|00⟩`, `|01⟩`, `|10⟩` and `|11⟩`, and *n* qubits have 2ⁿ, each with its own amplitude. Some of these joint states can't be described as two separate qubits at all. In the state `(|00⟩ + |11⟩)/√2`, each qubit on its own gives a random result, yet the two results always match. This is [entanglement](entry:quantum-entanglement), and it is a resource that quantum algorithms and quantum cryptography depend on.
+Two qubits have four basis states, `|00⟩`, `|01⟩`, `|10⟩` and `|11⟩`, and *n* qubits have 2ⁿ, each with its own amplitude. These amplitudes are not readable data: by Holevo's bound, measuring *n* qubits yields at most *n* classical bits. Some of these joint states can't be described as two separate qubits at all. In the state `(|00⟩ + |11⟩)/√2`, each qubit on its own gives a random result, yet the two results always match. This is [entanglement](entry:quantum-entanglement), and it is a resource that quantum algorithms and quantum cryptography depend on. Quantum speed-ups come from interference, not from trying all answers at once.
 
 ## Why qubits are hard to build
 
