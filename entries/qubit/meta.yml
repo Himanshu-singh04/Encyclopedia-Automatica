@@ -4,12 +4,18 @@ hook: "every pure state of a single **qubit** corresponds to a point on the surf
 kind: concept
 infobox:
   field: "Quantum information"
-  named_by: "Benjamin Schumacher"
+  named_by: "Benjamin Schumacher (credited to a conversation with William Wootters)"
   year: 1995
 tags: [quantum-physics, quantum-computing, information]
 related: [quantum-superposition, quantum-entanglement, decoherence, double-slit-experiment, quantum-computer]
 sources:
-  - title: "Nielsen & Chuang (2010), Quantum Computation and Quantum Information, 10th anniversary edition, chapter 1"
+  - title: "Nielsen & Chuang (2010), Quantum Computation and Quantum Information, 10th anniversary edition, chapters 1, 7 and 10"
     url: https://doi.org/10.1017/CBO9780511976667
-  - title: "Schumacher (1995), Quantum coding, Physical Review A (where the word qubit was introduced)"
+  - title: "Schumacher (1995), Quantum coding, Physical Review A 51, 2738"
     url: https://doi.org/10.1103/PhysRevA.51.2738
+  - title: "Quantum Frontiers (2015), Who named the qubit?"
+    url: https://quantumfrontiers.com/2015/06/09/who-named-the-qubit/
+  - title: "Govindankutty (2026), A study of qubit modalities in contemporary quantum computing, Discover Quantum Science"
+    url: https://link.springer.com/article/10.1007/s44464-026-00033-9
+  - title: "Holevo (1973), Bounds for the quantity of information transmitted by a quantum communication channel, Problemy Peredachi Informatsii 9(3), 3-11"
+    url: https://www.mathnet.ru/php/archive.phtml?jrnid=ppi&option_lang=eng&paperid=903&wshow=paper
