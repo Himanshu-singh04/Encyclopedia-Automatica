@@ -247,6 +247,7 @@ const runBtn = el('button', { type: 'button', textContent: 'Pause' });
 runBtn.addEventListener('click', () => {
   s.running = !s.running;
   runBtn.textContent = s.running ? 'Pause' : 'Run';
+  announce();
 });
 const stepBtn = el('button', { type: 'button', textContent: 'One generation' });
 stepBtn.addEventListener('click', () => { generation(); announce(); });

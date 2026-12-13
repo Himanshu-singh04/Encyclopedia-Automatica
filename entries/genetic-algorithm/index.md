@@ -6,7 +6,7 @@ The method needs two things from the user: a way to write a candidate as a strin
 
 1. **Start:** make a population of random strings, for example 50 strings of 20 bits.
 2. **Evaluate:** compute the fitness of every string.
-3. **Select:** pick parents, favouring fitter strings. In **fitness-proportionate** (or "roulette-wheel") selection, string $i$ is picked with probability $p_i = f_i / \sum_j f_j$, where $f_i$ is its fitness and the sum runs over the whole population. In **tournament** selection, a few strings are drawn at random and the best of them wins.
+3. **Select:** pick parents, favouring fitter strings. In **fitness-proportionate** (or "roulette-wheel") selection, string $i$ is picked with probability $p_i = f_i / \sum_j f_j$, where $f_i$ is its fitness and the sum runs over the whole population; this needs fitness scores that are never negative, so other scores are shifted or rescaled first. In **tournament** selection, a few strings are drawn at random and the best of them wins.
 4. **Cross over:** with some probability, cut two parents at the same random point and swap their tails, giving two children.
 5. **Mutate:** flip each bit of each child with a small probability.
 6. The children form the next generation. Go back to step 2 until the result is good enough or time runs out.
