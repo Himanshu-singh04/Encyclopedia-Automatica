@@ -1,0 +1,27 @@
+title: Monty Hall problem
+summary: "A game-show puzzle: after the host, who knows where the car is, opens a door to show a goat, switching to the other closed door wins two times in three, not one in two."
+hook: "pigeons trained on the **Monty Hall problem** learned to switch doors on about 96% of trials, while human volunteers given 200 rounds stopped well short of that"
+kind: problem
+infobox:
+  field: Probability theory
+  also_known_as: Monty Hall dilemma
+  posed_by: Steve Selvin
+  year: 1975
+  status: proved
+  status_note: "Switching wins with probability 2/3 when the host knows and must show a goat; 1/2 if he opens an unpicked door at random"
+tags: [mathematics, probability, puzzles, decision-making]
+related: [conditional-probability, bayes-theorem, prisoners-dilemma, benfords-law, simpsons-paradox]
+sources:
+  - title: "Selvin (1975), A Problem in Probability, letter in Letters to the Editor, The American Statistician 29(1), 67–71"
+    url: https://doi.org/10.1080/00031305.1975.10479121
+  - title: "Selvin (1975), On the Monty Hall Problem, letter in The American Statistician 29(3), 134 (excerpt)"
+    url: https://www.montyhallproblem.com/as.html
+  - title: "Tierney (1991), Behind Monty Hall's Doors: Puzzle, Debate and Answer?, The New York Times, 21 July 1991"
+    url: https://www.nytimes.com/1991/07/21/us/behind-monty-hall-s-doors-puzzle-debate-and-answer.html
+  - title: "Rosenthal (2008), Monty Hall, Monty Fall, Monty Crawl, Math Horizons, September 2008, 5–7"
+    url: https://www.probability.ca/jeff/writing/montyfall.pdf
+  - title: "Herbranson & Schroeder (2010), Are Birds Smarter Than Mathematicians? Pigeons (Columba livia) Perform Optimally on a Version of the Monty Hall Dilemma, Journal of Comparative Psychology 124(1), 1–13"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3086893
+demo:
+  title: Play the game, or let it play a thousand times
+  description: "Pick a door, watch the host open one, then stick or switch. Run many games to see sticking settle near 1/3 and switching near 2/3, then make the host open a door at random and watch both settle near 1/2."
