@@ -1,0 +1,40 @@
+title: Classic machine learning
+summary: Learn how classic models make predictions, how to
+  evaluate them on unseen data, and how to discover patterns
+  without labelled examples.
+
+steps:
+  - entry: supervised-learning
+    why: Start with labelled examples and learn how a model
+      uses them to make predictions about unseen inputs.
+
+  - entry: linear-regression
+    why: Begin with predicting continuous values by fitting
+      a linear relationship between inputs and outputs.
+
+  - entry: logistic-regression
+    why: Move from predicting numerical values to estimating
+      the probability that an example belongs to a class.
+
+  - entry: decision-tree
+    why: Explore an alternative to linear models by learning
+      decision rules that repeatedly split the data.
+
+  - entry: overfitting
+    why: More complex models can fit training examples too
+      closely. Learn why good training performance alone
+      does not guarantee good predictions.
+
+  - entry: cross-validation
+    why: Now estimate performance on unseen examples by
+      repeatedly training and validating on different
+      portions of the data.
+
+  - entry: unsupervised-learning
+    why: Move beyond labelled examples and discover how
+      models can identify structure directly from data.
+
+  - entry: k-means
+    why: Apply unsupervised learning by grouping similar
+      examples around cluster centres, and understand
+      where this approach works and where it fails.
