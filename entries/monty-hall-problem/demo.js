@@ -321,8 +321,12 @@ randomBox.addEventListener('change', () => {
   sync();
 });
 
+// The game's state and next step, announced only when it changes (not on every automatic game).
+const msgOut = el('output');
+msgOut.setAttribute('aria-live', 'polite');
+msgOut.style.display = 'block';
 const out = el('output');
-out.setAttribute('aria-live', 'polite');
+let lastMsg = '';
 
 function pct(t) {
   return t.plays ? `${Math.round((100 * t.wins) / t.plays)}%` : 'no games yet';
@@ -331,6 +335,10 @@ function pct(t) {
 function sync() {
   autoBtn.textContent = s.auto ? 'Pause' : 'Run games';
   const t = s.tally;
+  if (s.message !== lastMsg) {
+    lastMsg = s.message;
+    msgOut.textContent = s.message;
+  }
   out.textContent = `Stick won ${t.stick.wins} of ${t.stick.plays} (${pct(t.stick)}); switch won ${t.switch.wins} of ${t.switch.plays} (${pct(t.switch)}).` +
     (s.randomHost ? ` Spoiled games: ${t.spoiled}.` : '');
   draw();
