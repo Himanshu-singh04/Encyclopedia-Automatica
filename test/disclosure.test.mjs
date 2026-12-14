@@ -63,6 +63,13 @@ test('no prompt is asked for, and one left in an old description does no harm', 
 
 test('the PR template carries exactly the block the bot asks for', async () => {
   const { readFile } = await import('node:fs/promises');
-  const template = await readFile(new URL('../.github/pull_request_template.md', import.meta.url), 'utf8');
-  assert.ok(template.includes(DISCLOSURE_TEMPLATE), 'update .github/pull_request_template.md and scripts/lib/disclosure.mjs together');
+  const template = await readFile(
+    new URL('../.github/pull_request_template.md', import.meta.url),
+    'utf8'
+  );
+
+  assert.ok(
+    template.replace(/\r\n/g, '\n').includes(DISCLOSURE_TEMPLATE),
+    'update .github/pull_request_template.md and scripts/lib/disclosure.mjs together'
+  );
 });

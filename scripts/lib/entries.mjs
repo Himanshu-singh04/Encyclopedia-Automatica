@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import YAML from 'yaml';
@@ -17,7 +18,7 @@ import {
 import { checkMath } from './math.mjs';
 import { MAX_DIAGRAM, findDiagrams } from './diagrams.mjs';
 
-export const ROOT = new URL('../../', import.meta.url).pathname;
+export const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 export const ENTRIES_DIR = join(ROOT, 'entries');
 
 export function listSlugs() {

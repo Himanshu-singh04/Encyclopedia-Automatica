@@ -17,7 +17,8 @@ export const diagramId = (src) => `mmd-${createHash('sha256').update(src.trim())
 
 /** Every ```mermaid block in a Markdown text. */
 export function findDiagrams(md) {
-  return [...String(md).matchAll(FENCE)].map((m) => m[1].trim());
+  const normalized = String(md).replace(/\r\n?/g, '\n');
+  return [...normalized.matchAll(FENCE)].map((m) => m[1].trim());
 }
 
 const UNSAFE = /<script|\son[a-z]+\s*=|javascript:|<iframe|<object|<embed/i;
