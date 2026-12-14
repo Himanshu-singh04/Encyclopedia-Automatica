@@ -288,13 +288,21 @@ const DEMO_CSS = readFileSync(join(SITE, 'demo.css'), 'utf8');
 
 // One demo, in its own sandboxed frame. `d` is one of entry.demos (defaults to the first).
 function demoFrame(entry, d = entry.demos[0]) {
+  const code = d.code.replace(/\r\n?/g, '\n');
+
   const srcdoc =
     `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">` +
     `<style>${DEMO_CSS}</style></head><body><canvas id="demo" width="720" height="400"></canvas><div id="controls"></div>` +
-    `<script>${DEMO_HOOK}</script><script>${d.code}</script></body></html>`;
-  const title = d.title || (d.name === 'main' ? `${entry.meta.title}: interactive demo` : titleCase(d.name));
+    `<script>${DEMO_HOOK}</script><script>${code}</script></body></html>`;
+
+  const title = d.title || (
+    d.name === 'main'
+      ? `${entry.meta.title}: interactive demo`
+      : titleCase(d.name)
+  );
+
   return {
-    hashes: [sha256(DEMO_HOOK), sha256(d.code)],
+    hashes: [sha256(DEMO_HOOK), sha256(code)],
     html:
       `<figure class="demo" id="demo-${esc(d.name)}">` +
       `<iframe class="demo-frame" title="${esc(title)}" sandbox="allow-scripts" referrerpolicy="no-referrer" srcdoc="${esc(srcdoc)}"></iframe>` +

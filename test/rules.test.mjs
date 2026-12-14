@@ -227,6 +227,15 @@ test('diagrams: mermaid blocks are found', () => {
   assert.deepEqual(findDiagrams('text\n\n```mermaid\nflowchart TD\n  A --> B\n```\n\n```js\nx\n```'), ['flowchart TD\n  A --> B']);
 });
 
+test('diagrams: mermaid blocks support CRLF line endings', () => {
+  const markdown = 'text\r\n\r\n```mermaid\r\nflowchart TD\r\n  A --> B\r\n```\r\n';
+
+  assert.deepEqual(
+    findDiagrams(markdown),
+    ['flowchart TD\n  A --> B']
+  );
+});
+
 test('a small edit to an entry\'s text has the shape of a fix; nothing else does', () => {
   const mod = (filename, changes = 2, status = 'modified') => ({ filename, status, changes });
   assert.deepEqual(classifyFix([mod('entries/qubit/index.md', 6)]), { slug: 'qubit', changes: 6 });
