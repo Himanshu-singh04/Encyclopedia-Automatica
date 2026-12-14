@@ -326,6 +326,7 @@ const msgOut = el('output');
 msgOut.setAttribute('aria-live', 'polite');
 msgOut.style.display = 'block';
 const out = el('output');
+out.setAttribute('aria-live', 'off'); // <output> is a polite live region by default; the tally changes too often
 let lastMsg = '';
 
 function pct(t) {
