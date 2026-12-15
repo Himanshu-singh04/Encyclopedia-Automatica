@@ -1,0 +1,29 @@
+title: Beam Search
+summary: A way of building the most likely sequence one step at a time while keeping only a fixed number of the best partial answers. It is the standard decoder for machine translation and began in speech recognition.
+hook: "searching harder with **beam search** can make machine translations worse, because wider beams tend to find shorter outputs"
+kind: algorithm
+infobox:
+  task: Finding a high-scoring sequence, such as a translation or transcript, without trying every possibility
+  introduced_by: Bruce Lowerre, in the Harpy speech recognition system
+  year: 1976
+  key_parameters: Beam width k
+  guarantee: None; it can miss the highest-scoring sequence
+  variants: Greedy decoding (k = 1), length-normalised scoring
+tags: [search, decoding, language-models, machine-translation]
+related: [large-language-model, softmax, temperature-sampling, transformer, machine-translation, greedy-algorithm]
+sources:
+  - title: "Jurafsky & Martin (2026 draft), Speech and Language Processing, 3rd ed., chapter 13: Machine Translation, section 13.4: Decoding in MT: Beam Search"
+    url: https://web.stanford.edu/~jurafsky/slp3/13.pdf
+  - title: "Lowerre (1976), The Harpy Speech Recognition System, PhD thesis, Carnegie Mellon University"
+    url: https://csd.cs.cmu.edu/academics/doctoral/degrees-conferred/bruce-lowerre
+  - title: "Sutskever, Vinyals & Le (2014), Sequence to Sequence Learning with Neural Networks, NIPS 2014"
+    url: https://arxiv.org/abs/1409.3215
+  - title: "Koehn & Knowles (2017), Six Challenges for Neural Machine Translation, First Workshop on Neural Machine Translation"
+    url: https://aclanthology.org/W17-3204/
+  - title: "Stahlberg & Byrne (2019), On NMT Search Errors and Model Errors: Cat Got Your Tongue?, EMNLP-IJCNLP 2019"
+    url: https://aclanthology.org/D19-1331/
+  - title: "Holtzman et al. (2019), The Curious Case of Neural Text Degeneration"
+    url: https://arxiv.org/abs/1904.09751
+demo:
+  title: Watch the beam prune a toy model's replies
+  description: Step through a search over three-word replies from a toy model with made-up probabilities. Change the beam width to see greedy decoding miss the best reply and a wider beam find it.
