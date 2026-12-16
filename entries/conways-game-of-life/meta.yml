@@ -1,0 +1,28 @@
+title: Conway's Game of Life
+summary: A grid of cells that live or die by four rules about counting neighbours. From them come shapes that blink, crawl and multiply, and a system that can compute anything a computer can.
+hook: "John Conway offered $50 to anyone who could show whether a pattern in **Conway's Game of Life** can grow forever, and an MIT group won it with a glider gun"
+kind: system
+infobox:
+  field: "Cellular automata, recreational mathematics"
+  created_by: "John Horton Conway"
+  year: 1970
+  rules: "A live cell with 2 or 3 live neighbours survives; a dead cell with exactly 3 is born; all others die or stay empty"
+  behaviour: "Still lifes, oscillators, gliders and glider guns; capable of universal computation"
+tags: [mathematics, cellular-automata, emergence, computability]
+related: [langtons-ant, cellular-automaton, turing-machine, halting-problem, busy-beaver, emergence]
+sources:
+  - title: "Gardner (1970), Mathematical Games: The fantastic combinations of John Conway's new solitaire game \"life\", Scientific American 223(4), 120–123 (transcription)"
+    url: https://www.ibiblio.org/lifepatterns/october1970.html
+  - title: "Tagliabue (2012, rev. 2017), Cellular Automata, Stanford Encyclopedia of Philosophy, sections 2.5–2.6"
+    url: https://plato.stanford.edu/archives/win2022/entries/cellular-automata/
+  - title: "Rendell (2016), Turing Machine Universality of the Game of Life, Springer"
+    url: https://doi.org/10.1007/978-3-319-19842-2
+  - title: "Wainwright (2010), Conway's Game of Life: Early Personal Recollections, in Adamatzky (ed.), Game of Life Cellular Automata, Springer"
+    url: https://doi.org/10.1007/978-1-84996-217-9_2
+  - title: "Thomas (2002), Games, Life and the Game of Life, Plus Magazine (University of Cambridge)"
+    url: https://plus.maths.org/games-life-and-game-life
+  - title: "González Alcón (2020), 50 Years of Life: Conway's Cellular Automaton, Hipótesis (Universidad de La Laguna)"
+    url: https://www.ull.es/investigacion/hipotesis/en/50/
+demo:
+  title: Run a glider gun
+  description: Watch the Gosper gun fire a glider every 30 generations, then pick other patterns, step one generation at a time, or click cells to draw your own. The grid keeps running for 20 cells beyond each screen edge; anything that gets farther out is erased.
