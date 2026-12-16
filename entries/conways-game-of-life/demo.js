@@ -54,6 +54,7 @@ const NOTES = {
   rpent: 'Five cells that keep changing for hundreds of generations',
   gun: 'Fires a new glider every 30 generations',
   random: '30% of cells alive at the start',
+  edited: 'Your edited pattern',
 };
 
 function idx(x, y) { return y * GW + x; }
@@ -92,7 +93,8 @@ function step() {
       next[i] = (n === 3 || (n === 2 && grid[i])) ? 1 : 0;
     }
   }
-  // The outermost ring of the hidden margin absorbs anything that reaches it,
+  // The world extends PAD cells past each visible edge and keeps evolving there.
+  // Its outermost ring absorbs anything that reaches it,
   // so gliders that fly off screen disappear instead of piling up.
   for (let x = 0; x < GW; x++) { next[idx(x, 0)] = 0; next[idx(x, GH - 1)] = 0; next[idx(x, 1)] = 0; next[idx(x, GH - 2)] = 0; }
   for (let y = 0; y < GH; y++) { next[idx(0, y)] = 0; next[idx(GW - 1, y)] = 0; next[idx(1, y)] = 0; next[idx(GW - 2, y)] = 0; }
@@ -138,10 +140,12 @@ function draw() {
   ctx.textBaseline = 'top';
   const note = NOTES[current] || '';
   const tw = ctx.measureText(note).width;
-  ctx.fillStyle = 'rgba(255,253,248,0.92)';
-  ctx.fillRect(W - tw - 18, 6, tw + 12, 24);
-  ctx.fillStyle = COLORS.muted;
-  ctx.fillText(note, W - 12, 10);
+  if (note) {
+    ctx.fillStyle = 'rgba(255,253,248,0.92)';
+    ctx.fillRect(W - tw - 18, 6, tw + 12, 24);
+    ctx.fillStyle = COLORS.muted;
+    ctx.fillText(note, W - 12, 10);
+  }
   ctx.textAlign = 'left';
   // status bar
   const top = VIEW_H * CELL;
@@ -154,7 +158,7 @@ function draw() {
   ctx.fillStyle = COLORS.muted;
   ctx.font = '13px system-ui, sans-serif';
   const hint = showChanges ? 'teal = just born · rust outline = just died · click cells to toggle'
-                           : 'Click cells to toggle them · cells past the edge count as empty';
+                           : 'Click to toggle cells · grid runs 20 cells past each edge';
   ctx.textAlign = 'right';
   ctx.fillText(hint, W - 10, top + 20);
   ctx.textAlign = 'left';
@@ -218,6 +222,7 @@ canvas.addEventListener('pointerdown', (ev) => {
   const i = idx(x + PAD, y + PAD);
   grid[i] = grid[i] ? 0 : 1;
   prev[i] = grid[i];
+  if (PATTERNS[current]) current = 'edited';
   draw();
 });
 

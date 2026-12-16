@@ -25,4 +25,4 @@ sources:
     url: https://www.ull.es/investigacion/hipotesis/en/50/
 demo:
   title: Run a glider gun
-  description: Watch the Gosper gun fire a glider every 30 generations, then pick other patterns, step one generation at a time, or click cells to draw your own. Cells beyond the screen edge are treated as empty.
+  description: Watch the Gosper gun fire a glider every 30 generations, then pick other patterns, step one generation at a time, or click cells to draw your own. The grid keeps running for 20 cells beyond each screen edge; anything that gets farther out is erased.
