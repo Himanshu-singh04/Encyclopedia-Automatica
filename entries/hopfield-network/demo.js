@@ -46,6 +46,7 @@ const s = {
   settled: false,
   last: -1, // neuron updated most recently
   trace: [], // energy after each update
+  randomMems: [], // the extra random memories, kept to recognise them when the network settles
   rng: makeRng(5),
 };
 
@@ -57,6 +58,7 @@ function buildWeights() {
     for (let i = 0; i < N; i++) p[i] = r() < 0.5 ? 1 : -1;
     mems.push(p);
   }
+  s.randomMems = mems.slice(PICTURES.length);
   s.w.fill(0);
   for (const p of mems) {
     for (let i = 0; i < N; i++) {
@@ -153,9 +155,12 @@ function settledText() {
   const a = scores[best];
   const list = NAMES.map((n, k) => `${n} ${scores[k]}%`).join(', ');
   let verdict;
+  const randomHit = s.randomMems.map(agreement).find((r) => r === N || r === 0);
   if (a === N) verdict = `It recalled ${NAMES[best]} exactly.`;
   else if (a === 0) verdict = `It settled on the exact inverse of ${NAMES[best]}: the negative of a memory is stable too.`;
-  else verdict = `It settled in a spurious state that matches no memory exactly.`;
+  else if (randomHit === N) verdict = 'It settled on one of the random memories instead of a picture.';
+  else if (randomHit === 0) verdict = 'It settled on the inverse of one of the random memories.';
+  else verdict = 'It settled in a spurious state that matches no stored memory or its inverse exactly.';
   return `Settled after ${s.updates} neuron updates and ${s.flips} flips. ${verdict} Pixel agreement: ${list}.`;
 }
 
