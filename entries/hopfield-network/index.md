@@ -48,7 +48,7 @@ A Hopfield network fills up quickly. What is known about its limits comes from t
 
 - **Simulation.** Hopfield found that about $0.15N$ patterns could be stored before recall errors became severe. Storing far more made every memory irretrievable.
 - **Statistical physics.** Daniel Amit, Hanoch Gutfreund and Haim Sompolinsky calculated in 1985 that, for large networks storing random patterns, recall states exist only while $P/N$ stays below about 0.138. Even just below that limit, about 1.5% of the recalled bits are wrong.
-- **Exact recall.** Robert McEliece and colleagues showed in 1987 that if every stored pattern must be recovered with no errors at all, the number of patterns can grow no faster than about $N / (4 \ln N)$. For 100 neurons that is only about five.
+- **Exact recall.** Robert McEliece and colleagues showed in 1987 that, for patterns chosen at random, requiring every one of them to be recovered with no errors at all limits their number to about $N / (4 \ln N)$ as $N$ grows large. As a rough guide, that is about five for 100 neurons. The bound is about random patterns. Carefully chosen ones can do better: a short calculation from the storage rule shows that up to $N - 1$ mutually orthogonal patterns are all stable.
 
 So 100 neurons hold roughly 14 random patterns, out of $2^{100}$ possible states. Patterns that resemble each other fare worse: in the demo, adding random memories makes the four drawings unreliable from a load $P/N$ of about 0.1.
 
