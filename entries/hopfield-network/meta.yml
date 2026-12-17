@@ -1,0 +1,32 @@
+title: Hopfield Network
+summary: A network of on-off neurons that stores patterns as valleys in an energy landscape, then recalls a whole pattern from a damaged or partial copy by rolling downhill into the nearest valley.
+hook: "the update rule of a modern **Hopfield network**, a 1980s model of memory, turns out to be the same as the attention mechanism in transformers"
+kind: system
+infobox:
+  field: "Neural networks, statistical physics"
+  created_by: "John Hopfield"
+  year: 1982
+  rules: "Weights are summed products of the stored patterns; one neuron at a time takes the sign of its weighted input"
+  behaviour: "Energy never rises; the state settles into a stored memory, its inverse, or a spurious mixture"
+tags: [neural-networks, machine-learning, physics, history, foundations]
+related: [artificial-neuron, boltzmann-machine, attention-mechanism, recurrent-neural-network, perceptron, gradient-descent, ising-model]
+sources:
+  - title: "Hopfield (1982), Neural networks and physical systems with emergent collective computational abilities, PNAS 79(8), 2554–2558"
+    url: https://doi.org/10.1073/pnas.79.8.2554
+  - title: "Amit, Gutfreund & Sompolinsky (1985), Storing infinite numbers of patterns in a spin-glass model of neural networks, Physical Review Letters 55(14), 1530–1533"
+    url: https://doi.org/10.1103/PhysRevLett.55.1530
+  - title: "McEliece et al. (1987), The capacity of the Hopfield associative memory, IEEE Transactions on Information Theory 33(4), 461–482"
+    url: https://doi.org/10.1109/TIT.1987.1057328
+  - title: "Hopfield (1984), Neurons with graded response have collective computational properties like those of two-state neurons, PNAS 81(10), 3088–3092"
+    url: https://doi.org/10.1073/pnas.81.10.3088
+  - title: "Hopfield & Tank (1985), \"Neural\" computation of decisions in optimization problems, Biological Cybernetics 52, 141–152"
+    url: https://doi.org/10.1007/BF00339943
+  - title: "Krotov & Hopfield (2016), Dense associative memory for pattern recognition, arXiv:1606.01164"
+    url: https://arxiv.org/abs/1606.01164v2
+  - title: "Ramsauer et al. (2020), Hopfield networks is all you need, arXiv:2008.02217"
+    url: https://arxiv.org/abs/2008.02217
+  - title: "Royal Swedish Academy of Sciences (2024), The Nobel Prize in Physics 2024: Popular information"
+    url: https://nobelprize.org/prizes/physics/2024/popular-information/
+demo:
+  title: Recall a picture from a damaged copy
+  description: "A 100-neuron network stores four pictures. Pick one to start from with some pixels flipped and watch the neurons update one at a time while the energy falls. Flip more than half the pixels to land on the inverse, or add random memories until recall breaks down."
