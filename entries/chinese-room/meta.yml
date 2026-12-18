@@ -1,0 +1,21 @@
+title: Chinese Room
+summary: "John Searle's 1980 thought experiment about a person who answers Chinese questions by following a rulebook without understanding a word, meant to show that running a program is not enough for a mind."
+hook: "the philosopher behind the **Chinese room**, an argument against computer understanding, held that machines can think, because brains are machines"
+kind: concept
+infobox:
+  field: Philosophy of mind
+  also_known_as: Chinese room argument
+  introduced_by: John Searle
+  year: 1980
+  key_results: "Searle's premise that syntax by itself is not sufficient for semantics"
+  opposite: Strong AI
+  used_in: Debates over whether AI programs, including large language models, understand language
+tags: [philosophy-of-mind, artificial-intelligence, thought-experiments, history-of-computing]
+related: [turing-test, eliza, large-language-model, artificial-general-intelligence, functionalism]
+sources:
+  - title: "Searle (1980), Minds, brains, and programs, Behavioral and Brain Sciences 3(3), 417–424"
+    url: https://doi.org/10.1017/S0140525X00005756
+  - title: "Cole (2004, revised 2024), The Chinese Room Argument, Stanford Encyclopedia of Philosophy"
+    url: https://plato.stanford.edu/entries/chinese-room/
+  - title: "Hauser, Chinese Room Argument, Internet Encyclopedia of Philosophy"
+    url: https://iep.utm.edu/chinese-room-argument/
