@@ -1,0 +1,24 @@
+title: Le Chatelier's Principle
+summary: The rule of thumb that a chemical equilibrium, when disturbed by a change in concentration, pressure or temperature, shifts in the direction that partly counteracts the change.
+hook: "adding a little nitrogen at constant pressure to an ammonia mixture that is already more than half nitrogen makes some ammonia break down, an exception to **Le Chatelier's principle**"
+kind: concept
+infobox:
+  field: "Chemistry"
+  introduced_by: "Henri Louis Le Chatelier"
+  year: 1884
+  key_results: "Reaction quotient Q compared with the equilibrium constant K"
+  used_in: "Industrial chemistry such as the Haber–Bosch ammonia process"
+tags: [chemistry, thermodynamics]
+related: [chemical-equilibrium, haber-bosch-process, catalyst, reaction-rate, gibbs-free-energy, jacobus-van-t-hoff]
+sources:
+  - title: "Le Chatelier (1884), A General Statement of the Laws of Chemical Equilibrium, Comptes Rendus 99, 786–789 (English excerpt, Le Moyne College Classic Chemistry)"
+    url: https://web.lemoyne.edu/GIUNTA/lechat.html
+  - title: "Flowers et al. (2019), Chemistry 2e, OpenStax, section 13.3: Shifting Equilibria: Le Châtelier's Principle"
+    url: https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle
+  - title: "Cheung (2009), The Adverse Effects of Le Châtelier's Principle on Teacher Understanding of Chemical Equilibrium, Journal of Chemical Education 86(4), 514–518"
+    url: https://www.ifi.unicamp.br/~mtamash/f320_termo/jchemeduc86_514.pdf
+  - title: "Corti and Franses (2003), Exception to the Le Chatelier Principles, Chemical Engineering Education 37(4), 290–295"
+    url: https://journals.flvc.org/cee/article/view/122716
+demo:
+  title: Add nitrogen to an ammonia mixture
+  description: Choose how much nitrogen the mixture holds, add a small puff of nitrogen at constant pressure or constant volume, and watch whether the ammonia goes up or down.
