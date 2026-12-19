@@ -78,10 +78,16 @@ const yMax = sq(Math.max(...curves.P, ...curves.V) * 1.05);
 
 // ---------- state ----------
 const s = { x: 0.65, mode: 'P', eq: null, exp: null, t0: 0 };
+let lastStatus = '';
 function recompute() {
   s.eq = eqForFraction(s.x);
   s.exp = experiment(s.eq, s.mode);
   s.t0 = performance.now();
+  const e = s.exp, d = e.dNH3 * 1000;
+  const msg = `${s.mode === 'P' ? 'Constant pressure' : 'Constant volume'}, N₂ fraction ${s.x.toFixed(2)}: ` +
+    `after the puff Q/K = ${e.qOverK.toFixed(4)}, so the reaction runs ${e.qOverK < 1 ? 'forward' : 'backward'} ` +
+    `and ammonia ${d >= 0 ? 'rises' : 'falls'} by ${Math.abs(d).toFixed(2)} mmol.`;
+  if (msg !== lastStatus) { lastStatus = msg; statusEl.textContent = msg; }
 }
 
 // ---------- controls ----------
@@ -99,6 +105,9 @@ const lab2 = el('label', { textContent: ' Hold pressure constant ' }, controls);
 const box = el('input', { type: 'checkbox', checked: true }, lab2);
 box.setAttribute('aria-label', 'Hold pressure constant (unchecked: hold volume constant)');
 const btn = el('button', { type: 'button', textContent: 'Add a puff of N₂' }, controls);
+const statusEl = el('p', { className: 'demo-status' }, controls);
+statusEl.setAttribute('role', 'status');
+statusEl.setAttribute('aria-live', 'polite');
 
 slider.addEventListener('input', () => {
   s.x = Math.max(0.05, Math.min(0.9, parseFloat(slider.value) || 0.65));
@@ -141,11 +150,13 @@ function drawPlot() {
   text('N₂ mole fraction before the puff', PL.x + PL.w / 2, PL.y + PL.h + 34, { align: 'center', size: 12 });
   text('more NH₃ ▲', PL.x + PL.w - 6, py(0) - 8, { size: 11, color: C.muted, align: 'right' });
   text('less NH₃ ▼', PL.x + PL.w - 6, py(0) + 16, { size: 11, color: C.muted, align: 'right' });
-  // the 0.5 threshold
+  // Threshold for this finite puff: Q/K = (1 + PUFF)^2 / (1 + PUFF/x) = 1 at x = 1/(2 + PUFF).
+  // For an infinitesimal puff it is exactly 0.5.
+  const xT = 1 / (2 + PUFF);
   ctx.setLineDash([3, 4]); ctx.strokeStyle = C.gold; ctx.lineWidth = 1.5;
-  ctx.beginPath(); ctx.moveTo(px(0.5), PL.y); ctx.lineTo(px(0.5), PL.y + PL.h); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(px(xT), PL.y); ctx.lineTo(px(xT), PL.y + PL.h); ctx.stroke();
   ctx.setLineDash([]);
-  text('0.5', px(0.5) + 4, PL.y + 14, { size: 11, color: C.muted });
+  text(`${xT.toFixed(3)} (0.5 for a tiny puff)`, px(xT) + 4, PL.y + 14, { size: 11, color: C.muted });
   // curves (clipped to the plot)
   ctx.save();
   ctx.beginPath(); ctx.rect(PL.x, PL.y, PL.w, PL.h); ctx.clip();
